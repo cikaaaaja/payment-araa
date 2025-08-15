@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ARA DESU PAYMENT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      font-family: 'Share Tech Mono', monospace;
+      background: black;
+      color: #00ffcc;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .wrapper {
+      height: 100vh;
+      overflow-y: auto;
+      padding: 80px 20px 40px;
+    }
+
+    .glitch {
+      font-size: 2.8em;
+      text-align: center;
+      color: #00ffcc;
+      animation: glitch 1s infinite;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: 2px 0 red, -2px 0 blue; }
+      20% { text-shadow: -2px 0 red, 2px 0 blue; }
+      40% { text-shadow: 2px 2px red, -2px -2px blue; }
+      60% { text-shadow: -2px -2px red, 2px 2px blue; }
+      80% { text-shadow: 0 0 red, 0 0 blue; }
+      100% { text-shadow: 2px 0 red, -2px 0 blue; }
+    }
+
+    .container {
+      backdrop-filter: blur(5px);
+      background: rgba(0, 255, 153, 0.05);
+      border: 1px solid #00ffcc33;
+      border-radius: 14px;
+      padding: 30px 20px;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      box-shadow: 0 0 25px #00ffcc33;
+    }
+
+    .thumbnail {
+      width: 130px;
+      height: 130px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px #00ffcc;
+      margin: 20px auto;
+      display: block;
+    }
+
+    .btn {
+      display: block;
+      background: transparent;
+      border: 2px solid #00ffcc;
+      color: #00ffcc;
+      padding: 12px;
+      width: 100%;
+      margin: 8px 0;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: #00ffcc;
+      color: black;
+      transform: scale(1.03);
+    }
+
+    .qris-img,
+    .nomor-box {
+      display: none;
+      margin-top: 15px;
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 12px #00ffccaa;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .product-card {
+      margin-top: 25px;
+      border: 1px solid #00ffcc44;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(0, 255, 153, 0.05);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: scale(1.02);
+      background: rgba(0, 255, 153, 0.1);
+    }
+
+    .product-title {
+      font-size: 1.2em;
+      color: #00ffff;
+    }
+
+    .price {
+      font-size: 0.9em;
+      margin-top: 5px;
+      color: #66ffff;
+    }
+
+    .product-detail {
+      font-size: 0.85em;
+      color: #aaffff;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 0.9em;
+      margin-top: 10px;
+      color: #999;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false" onkeydown="return disableKeys(event)">
+<canvas id="matrixCanvas"></canvas>
+
+<div class="wrapper">
+  <div class="glitch">ARA DESU PAYMENT</div>
+  <img src="https://files.catbox.moe/8kl1mu.jpg" class="thumbnail" />
+
+  <div class="container">
+    <!-- Tombol Pembayaran -->
+    <button class="btn" onclick="toggleQRIS()">Tampilkan QRIS</button>
+    <img id="qrisImage" class="qris-img" src="https://files.catbox.moe/7hnlbl.jpg" alt="qris ara desu" />
+
+    <button class="btn" onclick="toggleDana()">Dana</button>
+    <div id="danaBox" class="nomor-box">Nomor Dana: <strong>0812 1075 4998</strong></div>
+
+    <button class="btn" onclick="toggleGopay()">Gopay</button>
+    <div id="gopayBox" class="nomor-box">Nomor Gopay: <strong>Gatau ga pnya</strong></div>
+
+    <div class="note">haik gantenk<strong>lopuuu</strong></div>
+
+<!-- Produk -->
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">SC XYROS MOON</div>
+      <div class="price">No enc Rp70.000</div>
+      <div class="product-detail">
+      benefit buy no enc? bisa rinme 100% auto jdi dev
+      </div>
+    </div>
+
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">Script Tredict Invictus</div>
+      <div class="price">Rp100.000 Fre update</div>
+      <div class="product-detail">
+        70.000 Free update 3x.
+        Reseller script 130.000 manen.
+        Partner script 170.000 manen.
+        Mod script 200.000 manen.
+        Ceo script 250.000 menen.
+        Owner script 300.000 manen.
+        untuk benefit role tahya aja langsung.
+      </div>
+    </div>
+
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">Partner privat araa</div>
+      <div class="price">Rp100.000</div>
+      <div class="product-detail">
+        Benefit : 
+        Noenc Script Xyros moon stiap up
+        Get resel sc kayzen
+        Get resel sc matrix
+        Get resel sc angkasa 
+        get resel sc devil
+        Get resel sc otax
+        Get resel T-FIVE
+        Get sc vloid
+        Get pt sc ovlalwhasop
+        Get resel vilen-six
+        Get sc Phonix
+        Get Base tele/wa
+        Get func new
+        Get func privat
+        Get html + cara psang 
+        Get apk bug
+        Get base privat
+        Get sc bug dll
+        Get sc addb wa/tele
+        Get ubot + folder 2000+
+        Get owner panel buat jualal
+        Get murban
+        Get murlog
+        Get murweb
+      </div>
+    </div>
+
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">Pertner biasa</div>
+      <div class="price">Rp35.000</div>
+      <div class="product-detail">
+        Benefit
+        Get func
+        Get reseller xyros
+        Get sc vilen-six
+        Get sc kayzen v6
+        Get sc phonix
+        Get sc devil
+        Gwt sc otax
+        Get base wa tele
+        Get sc addb
+        Get murban
+        Get sc T-FIVE
+        Get sc md tele wa
+        Get resel panel privat
+        Dll.
+      </div>
+    </div>
+    
+    
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">Open scrip kayzen</div>
+      <div class="price">Rp35.000</div>
+      <div class="product-detail">
+        35.000 permanent update
+        20.000 Free update 1x
+        Reseller script 40.000 manen
+        Partner script 60.000 manen
+        Benefit reseller bisa jual sc,
+        bisa open p.o script 
+        Benefit partner sc bisa open,
+        script bisaa open p.o
+        bisa open reseller script
+        balmod jika niat usha.
+      </div>
+    </div>
+    
+
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">Partner biasa</div>
+      <div class="price">Rp10.000</div>
+      <div class="product-detail">
+        Benefit :
+        Get sc xyros
+        Get murbug
+        Get resel panel
+        Get ubot
+        Get get func
+        Dll.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleDetail(card) {
+    const detail = card.querySelector('.product-detail');
+    detail.style.display = detail.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function toggleQRIS() {
+    const img = document.getElementById('qrisImage');
+    img.style.display = img.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function toggleDana() {
+    const danaBox = document.getElementById('danaBox');
+    danaBox.style.display = danaBox.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function toggleGopay() {
+    const gopayBox = document.getElementById('gopayBox');
+    gopayBox.style.display = gopayBox.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function disableKeys(e) {
+    if (
+      e.key === 'F12' || 
+      (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+      (e.ctrlKey && e.shiftKey && e.key === 'J') || 
+      (e.ctrlKey && e.key === 'U')
+    ) {
+      return false;
+    }
+  }
+
+  // Matrix Effect
+  const canvas = document.getElementById('matrixCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+  const letters = "ARAAA DESU";
+  const fontSize = 16;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#00ffcc";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+        drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  setInterval(drawMatrix, 50);
+</script>
+
+</body>
+</html>
